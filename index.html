@@ -1,0 +1,2380 @@
+
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Perfect Day Jar</title>
+
+<style>
+
+/* =========================================
+   ROOT
+========================================= */
+
+:root {
+    --background: #f4e8d7;
+    --paper: #fff8eb;
+    --paper-dark: #eadcc7;
+    --ink: #51433c;
+    --muted: #9b8578;
+    --pink: #e9b5ad;
+    --pink-light: #f5d8d0;
+    --blue: #b8ced0;
+    --blue-light: #dce8e5;
+    --green: #c8d0b2;
+    --yellow: #e7d4a3;
+    --border: #9c8273;
+    --shadow: #d2baa7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--ink);
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+
+    background-image:
+        linear-gradient(
+            rgba(120, 90, 70, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(120, 90, 70, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 24px 24px;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+
+.app {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    background: rgba(255, 248, 235, 0.82);
+    border-right: 4px solid var(--border);
+    padding: 24px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo-box {
+    border: 3px solid var(--border);
+    padding: 28px 15px;
+    text-align: center;
+    background: var(--paper);
+
+    box-shadow:
+        5px 5px 0 var(--shadow),
+        inset 0 0 0 4px #fffdf7;
+}
+
+.logo-box h1 {
+    font-size: 1.55rem;
+    line-height: 1.5;
+    letter-spacing: 2px;
+}
+
+.logo-line {
+    width: 80px;
+    height: 3px;
+    background: var(--border);
+    margin: 18px auto;
+}
+
+.pixel-flower-row {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+}
+
+.pixel-flower {
+    width: 10px;
+    height: 10px;
+    background: var(--pink);
+
+    box-shadow:
+        10px 0 var(--pink),
+        -10px 0 var(--pink),
+        0 10px var(--pink),
+        0 -10px var(--pink);
+}
+
+.pixel-flower:nth-child(2) {
+    background: var(--blue);
+
+    box-shadow:
+        10px 0 var(--blue),
+        -10px 0 var(--blue),
+        0 10px var(--blue),
+        0 -10px var(--blue);
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.nav-button {
+    background: transparent;
+    border: 2px solid transparent;
+    padding: 17px 15px;
+    color: var(--ink);
+    text-align: left;
+    font-size: 0.95rem;
+    transition: 0.15s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    border-color: var(--pink);
+    background: var(--pink-light);
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.nav-icon {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    margin-right: 12px;
+    vertical-align: middle;
+    position: relative;
+}
+
+
+/* PIXEL ICONS */
+
+.icon-home {
+    border: 3px solid var(--ink);
+    border-top: none;
+    height: 17px;
+    margin-top: 8px;
+}
+
+.icon-home::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-top: 3px solid var(--ink);
+    border-left: 3px solid var(--ink);
+    transform: rotate(45deg);
+    top: -9px;
+    left: 1px;
+}
+
+.icon-jar {
+    width: 18px;
+    height: 20px;
+    border: 3px solid var(--ink);
+    border-radius: 2px 2px 7px 7px;
+    margin-left: 3px;
+}
+
+.icon-jar::before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 4px;
+    background: var(--pink);
+    border: 2px solid var(--ink);
+    top: -8px;
+    left: -3px;
+}
+
+.icon-shake {
+    width: 18px;
+    height: 20px;
+    border: 3px solid var(--ink);
+    transform: rotate(-10deg);
+}
+
+.icon-moments {
+    border: 3px solid var(--ink);
+    width: 22px;
+    height: 18px;
+}
+
+.icon-moments::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 3px;
+    background: var(--ink);
+    left: 8px;
+}
+
+
+/* =========================================
+   SIDEBAR NOTE
+========================================= */
+
+.sidebar-note {
+    margin-top: 55px;
+    border: 2px dashed var(--border);
+    padding: 20px 12px;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    background: rgba(255,255,255,0.25);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+main {
+    padding: 28px;
+    max-width: 1500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+
+/* =========================================
+   PIXEL CARD
+========================================= */
+
+.pixel-card {
+    background: rgba(255, 248, 235, 0.87);
+    border: 3px solid var(--border);
+
+    box-shadow:
+        6px 6px 0 var(--shadow),
+        inset 0 0 0 4px rgba(255,255,255,0.55);
+
+    padding: 28px;
+}
+
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    min-height: 380px;
+}
+
+.welcome-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px;
+}
+
+.section-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.welcome-text h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    margin-bottom: 22px;
+    letter-spacing: 2px;
+}
+
+.welcome-text p {
+    max-width: 480px;
+    line-height: 2;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   PIXEL JAR
+========================================= */
+
+.jar-scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 390px;
+    overflow: hidden;
+    position: relative;
+}
+
+.pixel-jar {
+    width: 230px;
+    height: 270px;
+    position: relative;
+    margin-top: 45px;
+
+    image-rendering: pixelated;
+}
+
+/* Jar lid */
+
+.jar-lid {
+    width: 180px;
+    height: 42px;
+    background: var(--pink);
+    position: absolute;
+    left: 25px;
+    top: -24px;
+
+    border: 5px solid var(--ink);
+
+    box-shadow:
+        inset 0 6px #f6d6cf,
+        inset 0 -7px #bd8c86;
+}
+
+.jar-lid::before {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 10px;
+    background: #f7d8d0;
+    top: 8px;
+    left: 8px;
+}
+
+.jar-lid::after {
+    content: "";
+    position: absolute;
+    width: 205px;
+    height: 10px;
+    background: var(--ink);
+    left: -18px;
+    bottom: -12px;
+}
+
+
+/* Jar glass */
+
+.jar-glass {
+    width: 205px;
+    height: 250px;
+
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+
+    background: rgba(196, 220, 219, 0.48);
+
+    border:
+        6px solid var(--ink);
+
+    border-top: none;
+
+    border-radius:
+        12px 12px 55px 55px;
+
+    box-shadow:
+        inset 15px 0 rgba(255,255,255,0.42),
+        inset -12px 0 rgba(125,160,163,0.18),
+        10px 10px 0 rgba(120,100,85,0.13);
+}
+
+/* Glass highlights */
+
+.jar-highlight {
+    position: absolute;
+    width: 15px;
+    height: 90px;
+    background: rgba(255,255,255,0.6);
+    top: 45px;
+    left: 20px;
+}
+
+.jar-highlight-small {
+    position: absolute;
+    width: 10px;
+    height: 30px;
+    background: rgba(255,255,255,0.55);
+    top: 145px;
+    right: 25px;
+}
+
+
+/* Paper notes */
+
+.note {
+    width: 50px;
+    height: 45px;
+    position: absolute;
+    border: 3px solid rgba(81,67,60,0.45);
+}
+
+.note-one {
+    background: #efb2ad;
+    left: 25px;
+    bottom: 40px;
+    transform: rotate(-12deg);
+}
+
+.note-two {
+    background: #d6c99d;
+    left: 70px;
+    bottom: 35px;
+    transform: rotate(8deg);
+}
+
+.note-three {
+    background: #a9bdc9;
+    right: 22px;
+    bottom: 42px;
+    transform: rotate(-10deg);
+}
+
+.note-four {
+    background: #c7d0af;
+    left: 48px;
+    bottom: 85px;
+    transform: rotate(18deg);
+}
+
+.note-five {
+    background: #e7c5d0;
+    right: 40px;
+    bottom: 88px;
+    transform: rotate(12deg);
+}
+
+.note-six {
+    background: #e8bfa8;
+    left: 90px;
+    bottom: 105px;
+    transform: rotate(-4deg);
+}
+
+
+/* Floating pixels */
+
+.pixel-spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: var(--yellow);
+}
+
+.spark-one {
+    top: 30px;
+    left: 20px;
+}
+
+.spark-two {
+    top: 75px;
+    right: 20px;
+    background: var(--pink);
+}
+
+.spark-three {
+    bottom: 20px;
+    left: 15px;
+    background: var(--blue);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.primary-button,
+.secondary-button,
+.add-button,
+.filter-button {
+    border: 2px solid var(--border);
+    color: var(--ink);
+    transition: 0.15s;
+}
+
+.primary-button {
+    background: var(--pink-light);
+    padding: 16px 26px;
+    margin-top: 28px;
+    width: fit-content;
+    box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.primary-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.primary-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.secondary-button {
+    background: var(--blue-light);
+    padding: 14px 22px;
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.filters-card {
+    margin-top: 25px;
+}
+
+.filters-card h2 {
+    margin-bottom: 25px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    border-top: 2px solid var(--paper-dark);
+    padding: 18px 0;
+}
+
+.filter-row:first-of-type {
+    border-top: none;
+}
+
+.filter-label {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-button {
+    background: var(--paper);
+    padding: 11px 18px;
+    min-width: 90px;
+}
+
+.filter-button:hover,
+.filter-button.selected {
+    background: var(--pink-light);
+    border-color: var(--pink);
+}
+
+
+/* =========================================
+   LOWER GRID
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   MY JAR
+========================================= */
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.card-heading h2 {
+    font-size: 1.7rem;
+}
+
+.add-button {
+    background: var(--green);
+    padding: 11px 16px;
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.activity-form {
+    display: none;
+    padding: 20px 0;
+    border-bottom: 2px dashed var(--paper-dark);
+}
+
+.activity-form.show {
+    display: block;
+}
+
+.activity-form input,
+.activity-form select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 10px;
+
+    background: var(--paper);
+    border: 2px solid var(--paper-dark);
+    color: var(--ink);
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.activity-item {
+    border: 2px solid var(--paper-dark);
+    background: rgba(255,255,255,0.35);
+
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.activity-text {
+    font-size: 0.88rem;
+}
+
+.activity-meta {
+    display: block;
+    color: var(--muted);
+    font-size: 0.68rem;
+    margin-top: 6px;
+}
+
+.delete-button {
+    width: 32px;
+    height: 32px;
+
+    background: transparent;
+    border: 2px solid var(--pink);
+    color: var(--ink);
+
+    font-size: 1rem;
+}
+
+
+/* =========================================
+   SHAKE AREA
+========================================= */
+
+.shake-card {
+    min-height: 580px;
+    text-align: center;
+}
+
+.shake-card h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.shake-subtitle {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.shake-stage {
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.shake-jar {
+    cursor: pointer;
+    transform-origin: center;
+}
+
+.shake-jar:hover {
+    transform: translateY(-4px);
+}
+
+.shake-jar.active {
+    animation: shakeJar 0.8s steps(5);
+}
+
+@keyframes shakeJar {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-10deg);
+    }
+
+    40% {
+        transform: rotate(10deg);
+    }
+
+    60% {
+        transform: rotate(-8deg);
+    }
+
+    80% {
+        transform: rotate(7deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.shake-lines {
+    position: absolute;
+    width: 360px;
+    height: 220px;
+    border-left: 3px dashed var(--border);
+    border-right: 3px dashed var(--border);
+    opacity: 0;
+}
+
+.shake-lines.active {
+    opacity: 1;
+    animation: fadeLines 0.8s;
+}
+
+@keyframes fadeLines {
+
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.05);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   RESULT CARD
+========================================= */
+
+.result-area {
+    min-height: 180px;
+    border: 2px solid var(--paper-dark);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.result-title {
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.result-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.result-buttons {
+    display: none;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.result-buttons.show {
+    display: flex;
+}
+
+
+/* =========================================
+   MOMENTS
+========================================= */
+
+.moments-section {
+    margin-top: 25px;
+}
+
+.moments-header {
+    margin-bottom: 20px;
+}
+
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+}
+
+.moment-card {
+    min-height: 170px;
+    padding: 20px;
+    border: 2px solid var(--paper-dark);
+    background: var(--paper);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    box-shadow: 3px 3px 0 rgba(160,130,110,0.2);
+}
+
+.moment-card p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.moment-date {
+    color: var(--muted);
+    font-size: 0.7rem;
+    border-top: 1px dashed var(--paper-dark);
+    padding-top: 10px;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 50px;
+    text-align: center;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 4px solid var(--border);
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    .welcome-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    main {
+        padding: 14px;
+    }
+
+    .pixel-card {
+        padding: 18px;
+    }
+
+    .welcome-text {
+        padding: 25px;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .filter-button {
+        flex: 1;
+        min-width: 70px;
+    }
+
+    .logo-box {
+        display: none;
+    }
+
+    .nav-button {
+        flex: 1;
+        text-align: center;
+        padding: 12px 5px;
+        font-size: 0.75rem;
+    }
+
+    .nav-icon {
+        display: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+
+            <h1>
+                THE<br>
+                PERFECT<br>
+                DAY JAR
+            </h1>
+
+            <div class="logo-line"></div>
+
+            <div class="pixel-flower-row">
+                <div class="pixel-flower"></div>
+                <div class="pixel-flower"></div>
+                <div class="pixel-flower"></div>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <button
+                class="nav-button active"
+                onclick="showScreen('home', this)"
+            >
+                <span class="nav-icon icon-home"></span>
+                HOME
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showScreen('jar', this)"
+            >
+                <span class="nav-icon icon-jar"></span>
+                MY JAR
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showScreen('shake', this)"
+            >
+                <span class="nav-icon icon-shake"></span>
+                SHAKE
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showScreen('moments', this)"
+            >
+                <span class="nav-icon icon-moments"></span>
+                MOMENTS
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-note">
+            Little things<br>
+            can make<br>
+            a perfect day.
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main>
+
+
+        <!-- =================================
+             HOME
+        ================================== -->
+
+        <section id="home" class="screen active">
+
+            <div class="pixel-card welcome-grid">
+
+                <div class="welcome-text">
+
+                    <div class="section-kicker">
+                        A SMALL PLACE FOR GOOD DAYS
+                    </div>
+
+                    <h2>Welcome</h2>
+
+                    <p>
+                        Fill your jar with things that make you happy.
+                        Whenever you do not know what to do, shake the
+                        jar and let it choose a small adventure for you.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        onclick="showScreen('jar')"
+                    >
+                        LET'S START
+                    </button>
+
+                </div>
+
+
+                <div class="jar-scene">
+
+                    <div class="pixel-spark spark-one"></div>
+                    <div class="pixel-spark spark-two"></div>
+                    <div class="pixel-spark spark-three"></div>
+
+                    <div class="pixel-jar">
+
+                        <div class="jar-lid"></div>
+
+                        <div class="jar-glass">
+
+                            <div class="jar-highlight"></div>
+                            <div class="jar-highlight-small"></div>
+
+                            <div class="note note-one"></div>
+                            <div class="note note-two"></div>
+                            <div class="note note-three"></div>
+                            <div class="note note-four"></div>
+                            <div class="note note-five"></div>
+                            <div class="note note-six"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="pixel-card filters-card">
+
+                <h2>What kind of moment do you have?</h2>
+
+
+                <div class="filter-row">
+
+                    <div class="filter-label">
+                        HOW MUCH TIME?
+                    </div>
+
+                    <div
+                        class="filter-options"
+                        id="timeOptions"
+                    >
+
+                        <button
+                            class="filter-button selected"
+                            data-value="any"
+                        >
+                            ANY
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="5 min"
+                        >
+                            5 MIN
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="15 min"
+                        >
+                            15 MIN
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="30 min"
+                        >
+                            30 MIN
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="1 hour+"
+                        >
+                            1 HOUR+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-row">
+
+                    <div class="filter-label">
+                        WHERE ARE YOU?
+                    </div>
+
+                    <div
+                        class="filter-options"
+                        id="locationOptions"
+                    >
+
+                        <button
+                            class="filter-button selected"
+                            data-value="any"
+                        >
+                            ANYWHERE
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="home"
+                        >
+                            AT HOME
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="outside"
+                        >
+                            OUTSIDE
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-row">
+
+                    <div class="filter-label">
+                        WHAT DO YOU FEEL LIKE DOING?
+                    </div>
+
+                    <div
+                        class="filter-options"
+                        id="moodOptions"
+                    >
+
+                        <button
+                            class="filter-button selected"
+                            data-value="any"
+                        >
+                            ANYTHING
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="cozy"
+                        >
+                            COZY
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="creative"
+                        >
+                            CREATIVE
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="social"
+                        >
+                            SOCIAL
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            data-value="fun"
+                        >
+                            FUN
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- MY JAR PREVIEW -->
+
+                <div class="pixel-card">
+
+                    <div class="card-heading">
+
+                        <h2>My Jar</h2>
+
+                        <button
+                            class="add-button"
+                            onclick="showScreen('jar')"
+                        >
+                            ADD ACTIVITY
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="activity-list"
+                        id="homeActivityList"
+                    ></div>
+
+                </div>
+
+
+                <!-- SHAKE PREVIEW -->
+
+                <div class="pixel-card shake-card">
+
+                    <h2>Shake the Jar</h2>
+
+                    <p class="shake-subtitle">
+                        Tap the jar and let it decide.
+                    </p>
+
+
+                    <div class="shake-stage">
+
+                        <div
+                            class="shake-lines"
+                            id="shakeLines"
+                        ></div>
+
+                        <div
+                            class="pixel-jar shake-jar"
+                            id="mainJar"
+                            onclick="shakeJar()"
+                        >
+
+                            <div class="jar-lid"></div>
+
+                            <div class="jar-glass">
+
+                                <div class="jar-highlight"></div>
+                                <div class="jar-highlight-small"></div>
+
+                                <div class="note note-one"></div>
+                                <div class="note note-two"></div>
+                                <div class="note note-three"></div>
+                                <div class="note note-four"></div>
+                                <div class="note note-five"></div>
+                                <div class="note note-six"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-area">
+
+                        <div class="result-title">
+                            YOUR LITTLE ADVENTURE
+                        </div>
+
+                        <div
+                            class="result-text"
+                            id="resultText"
+                        >
+                            Shake the jar to discover something.
+                        </div>
+
+
+                        <div
+                            class="result-buttons"
+                            id="resultButtons"
+                        >
+
+                            <button
+                                class="primary-button"
+                                style="margin-top: 0;"
+                                onclick="completeActivity()"
+                            >
+                                I'LL DO IT
+                            </button>
+
+                            <button
+                                class="secondary-button"
+                                onclick="shakeJar()"
+                            >
+                                SHAKE AGAIN
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MY JAR
+        ================================== -->
+
+        <section id="jar" class="screen">
+
+            <div class="pixel-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <div class="section-kicker">
+                            YOUR COLLECTION
+                        </div>
+
+                        <h2>Fill Your Jar</h2>
+
+                    </div>
+
+                    <button
+                        class="add-button"
+                        onclick="toggleActivityForm()"
+                    >
+                        ADD ACTIVITY
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="activity-form"
+                    id="activityForm"
+                >
+
+                    <input
+                        type="text"
+                        id="activityInput"
+                        placeholder="Write a new activity"
+                    >
+
+
+                    <select id="timeInput">
+
+                        <option value="any">
+                            Any amount of time
+                        </option>
+
+                        <option value="5 min">
+                            5 minutes
+                        </option>
+
+                        <option value="15 min">
+                            15 minutes
+                        </option>
+
+                        <option value="30 min">
+                            30 minutes
+                        </option>
+
+                        <option value="1 hour+">
+                            1 hour or more
+                        </option>
+
+                    </select>
+
+
+                    <select id="locationInput">
+
+                        <option value="any">
+                            Any location
+                        </option>
+
+                        <option value="home">
+                            At home
+                        </option>
+
+                        <option value="outside">
+                            Outside
+                        </option>
+
+                    </select>
+
+
+                    <select id="moodInput">
+
+                        <option value="any">
+                            Any mood
+                        </option>
+
+                        <option value="cozy">
+                            Cozy
+                        </option>
+
+                        <option value="creative">
+                            Creative
+                        </option>
+
+                        <option value="social">
+                            Social
+                        </option>
+
+                        <option value="fun">
+                            Fun
+                        </option>
+
+                    </select>
+
+
+                    <div class="form-buttons">
+
+                        <button
+                            class="primary-button"
+                            style="margin-top: 0;"
+                            onclick="addActivity()"
+                        >
+                            SAVE ACTIVITY
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            onclick="toggleActivityForm()"
+                        >
+                            CANCEL
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="activity-list"
+                    id="jarActivityList"
+                    style="margin-top: 25px;"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SHAKE SCREEN
+        ================================== -->
+
+        <section id="shake" class="screen">
+
+            <div class="pixel-card shake-card">
+
+                <div class="section-kicker">
+                    WHEN YOU DO NOT KNOW WHAT TO DO
+                </div>
+
+                <h2>Shake the Jar</h2>
+
+                <p class="shake-subtitle">
+                    Your next little adventure is waiting inside.
+                </p>
+
+
+                <div class="shake-stage">
+
+                    <div
+                        class="shake-lines"
+                        id="shakeLinesLarge"
+                    ></div>
+
+                    <div
+                        class="pixel-jar shake-jar"
+                        id="largeJar"
+                        onclick="shakeLargeJar()"
+                    >
+
+                        <div class="jar-lid"></div>
+
+                        <div class="jar-glass">
+
+                            <div class="jar-highlight"></div>
+                            <div class="jar-highlight-small"></div>
+
+                            <div class="note note-one"></div>
+                            <div class="note note-two"></div>
+                            <div class="note note-three"></div>
+                            <div class="note note-four"></div>
+                            <div class="note note-five"></div>
+                            <div class="note note-six"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-area">
+
+                    <div class="result-title">
+                        YOUR LITTLE ADVENTURE
+                    </div>
+
+                    <div
+                        class="result-text"
+                        id="largeResultText"
+                    >
+                        Click the jar to begin.
+                    </div>
+
+                    <div
+                        class="result-buttons"
+                        id="largeResultButtons"
+                    >
+
+                        <button
+                            class="primary-button"
+                            style="margin-top: 0;"
+                            onclick="completeActivity()"
+                        >
+                            I'LL DO IT
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            onclick="shakeLargeJar()"
+                        >
+                            SHAKE AGAIN
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MOMENTS
+        ================================== -->
+
+        <section id="moments" class="screen">
+
+            <div class="pixel-card moments-section">
+
+                <div class="moments-header">
+
+                    <div class="section-kicker">
+                        A COLLECTION OF SMALL GOOD THINGS
+                    </div>
+
+                    <h2>My Little Moments</h2>
+
+                </div>
+
+                <div
+                    class="moments-grid"
+                    id="momentsGrid"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   DEFAULT ACTIVITIES
+========================================= */
+
+const defaultActivities = [
+
+    {
+        text: "Try a new cafe or visit somewhere you have not been before.",
+        time: "1 hour+",
+        location: "outside",
+        mood: "fun"
+    },
+
+    {
+        text: "Bake something simple and enjoy the process slowly.",
+        time: "1 hour+",
+        location: "home",
+        mood: "creative"
+    },
+
+    {
+        text: "Call someone you have been meaning to talk to.",
+        time: "15 min",
+        location: "any",
+        mood: "social"
+    },
+
+    {
+        text: "Go for a walk and notice five things you normally overlook.",
+        time: "30 min",
+        location: "outside",
+        mood: "cozy"
+    },
+
+    {
+        text: "Draw something without worrying about how it turns out.",
+        time: "30 min",
+        location: "home",
+        mood: "creative"
+    },
+
+    {
+        text: "Watch something that always makes you feel comfortable.",
+        time: "1 hour+",
+        location: "home",
+        mood: "cozy"
+    }
+
+];
+
+
+/* =========================================
+   LOAD SAVED DATA
+========================================= */
+
+let activities =
+    JSON.parse(
+        localStorage.getItem("perfectDayJarActivities")
+    ) || defaultActivities;
+
+
+let moments =
+    JSON.parse(
+        localStorage.getItem("perfectDayJarMoments")
+    ) || [];
+
+
+let currentActivity = null;
+
+
+/* =========================================
+   SCREEN NAVIGATION
+========================================= */
+
+function showScreen(screenId, clickedButton) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(screenId)
+        .classList.add("active");
+
+
+    if (clickedButton) {
+
+        document
+            .querySelectorAll(".nav-button")
+            .forEach(button => {
+
+                button.classList.remove("active");
+
+            });
+
+        clickedButton.classList.add("active");
+
+    }
+
+
+    renderActivities();
+    renderMoments();
+
+}
+
+
+/* =========================================
+   FILTER BUTTONS
+========================================= */
+
+function setupFilterGroup(groupId) {
+
+    const group =
+        document.getElementById(groupId);
+
+    const buttons =
+        group.querySelectorAll(".filter-button");
+
+
+    buttons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                buttons.forEach(item => {
+
+                    item.classList.remove("selected");
+
+                });
+
+                button.classList.add("selected");
+
+            }
+        );
+
+    });
+
+}
+
+
+setupFilterGroup("timeOptions");
+setupFilterGroup("locationOptions");
+setupFilterGroup("moodOptions");
+
+
+function getSelectedValue(groupId) {
+
+    const selected =
+        document.querySelector(
+            "#" + groupId + " .selected"
+        );
+
+    return selected.dataset.value;
+
+}
+
+
+/* =========================================
+   ACTIVITY FORM
+========================================= */
+
+function toggleActivityForm() {
+
+    document
+        .getElementById("activityForm")
+        .classList.toggle("show");
+
+}
+
+
+/* =========================================
+   ADD ACTIVITY
+========================================= */
+
+function addActivity() {
+
+    const text =
+        document
+            .getElementById("activityInput")
+            .value
+            .trim();
+
+
+    if (!text) {
+
+        alert("Please write an activity first.");
+
+        return;
+
+    }
+
+
+    const activity = {
+
+        text: text,
+
+        time:
+            document
+                .getElementById("timeInput")
+                .value,
+
+        location:
+            document
+                .getElementById("locationInput")
+                .value,
+
+        mood:
+            document
+                .getElementById("moodInput")
+                .value
+
+    };
+
+
+    activities.push(activity);
+
+
+    saveActivities();
+
+
+    document
+        .getElementById("activityInput")
+        .value = "";
+
+
+    toggleActivityForm();
+
+    renderActivities();
+
+}
+
+
+/* =========================================
+   SAVE ACTIVITIES
+========================================= */
+
+function saveActivities() {
+
+    localStorage.setItem(
+        "perfectDayJarActivities",
+        JSON.stringify(activities)
+    );
+
+}
+
+
+/* =========================================
+   DELETE ACTIVITY
+========================================= */
+
+function deleteActivity(index) {
+
+    activities.splice(index, 1);
+
+    saveActivities();
+
+    renderActivities();
+
+}
+
+
+/* =========================================
+   RENDER ACTIVITIES
+========================================= */
+
+function renderActivities() {
+
+    const jarList =
+        document.getElementById("jarActivityList");
+
+    const homeList =
+        document.getElementById("homeActivityList");
+
+
+    if (jarList) {
+
+        jarList.innerHTML = "";
+
+    }
+
+    if (homeList) {
+
+        homeList.innerHTML = "";
+
+    }
+
+
+    if (activities.length === 0) {
+
+        const empty =
+            "<div class='empty-state'>Your jar is empty.</div>";
+
+
+        if (jarList) {
+
+            jarList.innerHTML = empty;
+
+        }
+
+        return;
+
+    }
+
+
+    activities.forEach(
+        function(activity, index) {
+
+            const item = document.createElement("div");
+
+            item.className = "activity-item";
+
+
+            item.innerHTML =
+
+                "<div>" +
+
+                    "<div class='activity-text'>" +
+
+                        activity.text +
+
+                    "</div>" +
+
+                    "<span class='activity-meta'>" +
+
+                        activity.time +
+
+                        " | " +
+
+                        activity.location +
+
+                        " | " +
+
+                        activity.mood +
+
+                    "</span>" +
+
+                "</div>" +
+
+                "<button " +
+
+                    "class='delete-button' " +
+
+                    "onclick='deleteActivity(" + index + ")'" +
+
+                ">" +
+
+                    "X" +
+
+                "</button>";
+
+
+            if (jarList) {
+
+                jarList.appendChild(
+                    item.cloneNode(true)
+                );
+
+            }
+
+
+            if (
+                homeList &&
+                index < 6
+            ) {
+
+                homeList.appendChild(item);
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   FILTER ACTIVITIES
+========================================= */
+
+function getFilteredActivities() {
+
+    const selectedTime =
+        getSelectedValue("timeOptions");
+
+    const selectedLocation =
+        getSelectedValue("locationOptions");
+
+    const selectedMood =
+        getSelectedValue("moodOptions");
+
+
+    const filtered =
+        activities.filter(
+            function(activity) {
+
+                const timeMatch =
+                    selectedTime === "any" ||
+                    activity.time === "any" ||
+                    activity.time === selectedTime;
+
+
+                const locationMatch =
+                    selectedLocation === "any" ||
+                    activity.location === "any" ||
+                    activity.location === selectedLocation;
+
+
+                const moodMatch =
+                    selectedMood === "any" ||
+                    activity.mood === "any" ||
+                    activity.mood === selectedMood;
+
+
+                return (
+                    timeMatch &&
+                    locationMatch &&
+                    moodMatch
+                );
+
+            }
+        );
+
+
+    return filtered.length > 0
+        ? filtered
+        : activities;
+
+}
+
+
+/* =========================================
+   SHAKE FUNCTION
+========================================= */
+
+function chooseRandomActivity() {
+
+    const available =
+        getFilteredActivities();
+
+
+    if (available.length === 0) {
+
+        return null;
+
+    }
+
+
+    const randomIndex =
+        Math.floor(
+            Math.random() *
+            available.length
+        );
+
+
+    return available[randomIndex];
+
+}
+
+
+/* =========================================
+   SMALL JAR SHAKE
+========================================= */
+
+function shakeJar() {
+
+    const jar =
+        document.getElementById("mainJar");
+
+    const lines =
+        document.getElementById("shakeLines");
+
+
+    jar.classList.remove("active");
+
+    lines.classList.remove("active");
+
+
+    void jar.offsetWidth;
+
+
+    jar.classList.add("active");
+
+    lines.classList.add("active");
+
+
+    setTimeout(
+        function() {
+
+            currentActivity =
+                chooseRandomActivity();
+
+
+            if (!currentActivity) {
+
+                document
+                    .getElementById("resultText")
+                    .textContent =
+                    "Add an activity to your jar first.";
+
+                return;
+
+            }
+
+
+            document
+                .getElementById("resultText")
+                .textContent =
+                currentActivity.text;
+
+
+            document
+                .getElementById("resultButtons")
+                .classList.add("show");
+
+        },
+        750
+    );
+
+}
+
+
+/* =========================================
+   LARGE JAR SHAKE
+========================================= */
+
+function shakeLargeJar() {
+
+    const jar =
+        document.getElementById("largeJar");
+
+    const lines =
+        document.getElementById("shakeLinesLarge");
+
+
+    jar.classList.remove("active");
+
+    lines.classList.remove("active");
+
+
+    void jar.offsetWidth;
+
+
+    jar.classList.add("active");
+
+    lines.classList.add("active");
+
+
+    setTimeout(
+        function() {
+
+            currentActivity =
+                chooseRandomActivity();
+
+
+            if (!currentActivity) {
+
+                document
+                    .getElementById("largeResultText")
+                    .textContent =
+                    "Your jar is empty. Add something first.";
+
+                return;
+
+            }
+
+
+            document
+                .getElementById("largeResultText")
+                .textContent =
+                currentActivity.text;
+
+
+            document
+                .getElementById("largeResultButtons")
+                .classList.add("show");
+
+        },
+        750
+    );
+
+}
+
+
+/* =========================================
+   COMPLETE ACTIVITY
+========================================= */
+
+function completeActivity() {
+
+    if (!currentActivity) {
+
+        return;
+
+    }
+
+
+    const newMoment = {
+
+        text: currentActivity.text,
+
+        date:
+            new Date()
+            .toLocaleDateString()
+
+    };
+
+
+    moments.push(newMoment);
+
+
+    localStorage.setItem(
+        "perfectDayJarMoments",
+        JSON.stringify(moments)
+    );
+
+
+    renderMoments();
+
+
+    document
+        .getElementById("resultText")
+        .textContent =
+        "This little moment has been saved.";
+
+    document
+        .getElementById("largeResultText")
+        .textContent =
+        "This little moment has been saved.";
+
+
+    currentActivity = null;
+
+}
+
+
+/* =========================================
+   RENDER MOMENTS
+========================================= */
+
+function renderMoments() {
+
+    const grid =
+        document.getElementById("momentsGrid");
+
+
+    if (!grid) {
+
+        return;
+
+    }
+
+
+    grid.innerHTML = "";
+
+
+    if (moments.length === 0) {
+
+        grid.innerHTML =
+
+            "<div class='empty-state'>" +
+
+                "Your completed little moments will appear here." +
+
+            "</div>";
+
+
+        return;
+
+    }
+
+
+    moments
+        .slice()
+        .reverse()
+        .forEach(
+            function(moment) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "moment-card";
+
+
+                card.innerHTML =
+
+                    "<p>" +
+
+                        moment.text +
+
+                    "</p>" +
+
+                    "<div class='moment-date'>" +
+
+                        moment.date +
+
+                    "</div>";
+
+
+                grid.appendChild(card);
+
+            }
+        );
+
+}
+
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
+renderActivities();
+renderMoments();
+
+</script>
+
+</body>
+</html>
